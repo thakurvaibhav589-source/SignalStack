@@ -70,3 +70,5 @@ Copy `.env.example` to `.env` and set values as needed. The current scaffold rea
 ## Validation
 
 Run the complete Python suite with `python -m unittest discover -s tests -v`. Tests use isolated SQLite databases and mocked HTTP responses for deterministic provider, scheduler and access-control cases. The deployment's current live data counts and provider restrictions should be reported separately from these mocked tests; passing unit tests do not imply that an external provider is currently available.
+#   S i g n a l S t a c k  
+ 
