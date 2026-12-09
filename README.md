@@ -2,6 +2,12 @@
 
 Company Intelligence & Executive Briefing Engine for the EDXSO AI Engineer Intern assignment. Signal Stack is a modular FastAPI application with a browser dashboard, SQLite persistence, public-source research and monitoring, and evidence-linked executive briefs.
 
+## Project Demo Video
+
+[Watch the complete application walkthrough](https://drive.google.com/file/d/1_rDGM16ymut85FxiKQ3RRtM8P5WY38ul/view?usp=drive_link)
+
+The video contains a complete walkthrough of the application.
+
 ## Quick start on Windows
 
 Run these commands in PowerShell from the folder where you want the project:
@@ -147,6 +153,7 @@ The discovery response separates `raw_provider_results` (normalized rows returne
 - [Architecture](docs/ARCHITECTURE.md) describes the application layers, data model, evidence and migrations.
 - [Collection, analysis and source discovery](docs/INTELLIGENCE.md) documents crawler restrictions, source status, record snapshots, analysis dimensions and brief behavior.
 - [Operations and scheduling](docs/OPERATIONS.md) documents job timing, reliability, tests, limits and technology costs.
+- [Cost statement](docs/COST_STATEMENT.md) summarizes actual project expenditure and distinguishes it from hypothetical future production costs.
 
 ### Database safety
 
