@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Signal Stack company intelligence and executive briefing workspace.">
+  <title>Signal Stack - Intelligence workspace</title>
+  <link rel="stylesheet" href="/static/css/app.css?v=13">
+  <script>
+    window.signalStackDashboardReady = false;
+    window.signalStackStartupError = "";
+    (function () {
+      function showFallback(viewName) {
+        var main = document.getElementById("app-view");
+        if (!main || window.signalStackDashboardReady) return;
+        var selected = document.querySelector('.nav-link[data-view="' + viewName + '"]');
+        var title = selected ? selected.textContent.trim() : "Signal Stack";
+        main.replaceChildren();
+        var section = document.createElement("section");
+        section.className = "empty-state";
+        var heading = document.createElement("h1");
+        heading.textContent = title;
+        var message = document.createElement("p");
+        message.textContent = window.signalStackStartupError || "The dashboard script did not finish starting. Reload the page or check the static asset response.";
+        section.append(heading, message);
+        main.appendChild(section);
+      }
+      window.addEventListener("error", function (event) {
+        if (window.signalStackDashboardReady) return;
+        window.signalStackStartupError = event.message || "The dashboard script could not be loaded.";
+        showFallback("overview");
+      }, true);
+      document.addEventListener("click", function (event) {
+        if (window.signalStackDashboardReady) return;
+        var link = event.target.closest(".nav-link[data-view]");
+        if (!link) return;
+        event.preventDefault();
+        showFallback(link.dataset.view);
+      });
+      window.setTimeout(function () {
+        if (!window.signalStackDashboardReady) showFallback("overview");
+      }, 8000);
+    }());
+  </script>
+  <script src="/static/js/app.js?v=13" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="Signal Stack home" data-view-link="overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-wordmark">signal<span>stack</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/></svg></span><span>Overview</span></button>
+        <button class="nav-link" data-view="companies"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="6.5" cy="6" r="2.5"/><path d="M2.5 15v-1a4 4 0 0 1 8 0v1zM12 4a2.3 2.3 0 0 1 0 4.5M13 11a3.5 3.5 0 0 1 2.5 3.4v.6"/></svg></span><span>Companies</span></button>
+        <button class="nav-link" data-view="research"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5"/><path d="m11 11 4 4"/></svg></span><span>Company Research</span></button>
+        <button class="nav-link" data-view="interview"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3.5h12v9H8l-4 2v-2H3z"/><path d="M6 7h6M6 9.5h4"/></svg></span><span>Interview</span></button>
+        <button class="nav-link" data-view="signals"><span class="nav-icon signal-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 10h3l2-5 3 9 2-6 1 2h3"/></svg></span><span>Signal Stack</span></button>
+        <button class="nav-link" data-view="sources"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.5 11.5 5 13a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0M11.5 6.5 13 5a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0M6 12l6-6"/></svg></span><span>Sources</span></button>
+        <button class="nav-link" data-view="intelligence"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h3l2-4 3 8 2-5 1 1h3"/><circle cx="7" cy="5" r="1"/></svg></span><span>Intelligence</span></button>
+        <button class="nav-link" data-view="monitoring"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M9 5v4l3 2"/></svg></span><span>Monitoring</span></button>
+        <button class="nav-link" data-view="briefs"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h7l3 3V15.5H4zM11 2.5v3h3M6.5 9h5M6.5 12h5"/></svg></span><span>Executive Briefs</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="2.5"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4m7.4 7.4 1.4 1.4m0-10.2-1.4 1.4m-7.4 7.4-1.4 1.4"/><circle cx="9" cy="9" r="6"/></svg></span><span>Settings</span></button>
+        <div class="sidebar-note"><span class="note-dot"></span><span>Evidence-led intelligence<br><small>Public sources &middot; Human review</small></span></div>
+        <div class="sidebar-version">SIGNAL STACK <span>0.1</span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="current-view-label">Overview</strong></div>
+        <div class="topbar-tools">
+          <label class="company-select-wrap" aria-label="Current company">
+            <span class="company-select-icon" aria-hidden="true"><svg viewBox="0 0 18 18"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/></svg></span>
+            <select id="company-select"><option value="">Select company</option></select>
+            <span class="select-caret" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3"/></svg></span>
+          </label>
+          <label class="global-search"><span aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="4.5"/><path d="m11 11 4 4"/></svg></span><input id="global-search" type="search" placeholder="Search this view..." aria-label="Search current view"><kbd>Ctrl K</kbd></label>
+          <div class="system-indicator" id="system-indicator"><span class="status-dot"></span><span>Connecting</span></div>
+          <button class="profile-button" aria-label="Workspace profile">SS</button>
+        </div>
+      </header>
+
+      <main class="content" id="app-view" tabindex="-1" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span><span>Loading workspace...</span></div>
+      </main>
+      <footer class="app-footer"><span>Signal Stack</span><span>Company intelligence, grounded in evidence.</span><a href="/docs" target="_blank" rel="noreferrer">API reference</a></footer>
+    </div>
+  </div>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="toast-region" id="toast-region" aria-live="assertive" aria-atomic="true"></div>
+</body>
+</html>
+

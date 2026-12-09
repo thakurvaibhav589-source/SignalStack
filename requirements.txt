@@ -1,0 +1,7 @@
+﻿fastapi
+uvicorn[standard]
+SQLAlchemy
+httpx
+beautifulsoup4
+trafilatura
+APScheduler>=3.11,<4
